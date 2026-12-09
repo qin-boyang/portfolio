@@ -103,6 +103,67 @@ fn App() -> Element {
                             div { class: "tag-list", span { "Dioxus" } span { "AWS" } span { "Cloudflare" } }
                         }
                     }
+
+                    div { id: "migration-strategy", class: "migration-case-study",
+                        div { class: "migration-case-header",
+                            div {
+                                p { class: "section-kicker", "ARCHITECTURE CASE STUDY · STRATEGY BLUEPRINT" }
+                                h3 { "From Java monolith to Rust, one boundary at a time." }
+                                p { class: "migration-lede", "A controlled path that separates domain design from technology change, keeps business behavior verifiable, and makes every migration reversible." }
+                            }
+                            div { class: "migration-result",
+                                span { class: "migration-result-number", "≈60%" }
+                                span { class: "migration-result-label", "less memory used" }
+                                span { class: "migration-result-note", "Measured in completed Java-to-Rust service migrations" }
+                            }
+                        }
+
+                        div { class: "migration-principle",
+                            span { class: "migration-principle-label", "SEQUENCE MATTERS" }
+                            p { "First establish domain boundaries. Then change the implementation. Evolve deployment only when the evidence calls for it." }
+                        }
+
+                        div { class: "migration-steps",
+                            article { class: "migration-step",
+                                div { class: "migration-step-top", span { class: "migration-step-number", "01" } span { class: "migration-step-phase", "PHASE ONE" } }
+                                h4 { "Modularize Java first" }
+                                p { "Map bounded contexts and make each module own its rules, domain model, and persistence operations. Replace cross-module repository access with explicit interfaces and events." }
+                                div { class: "migration-checkpoint",
+                                    strong { "Ready when" }
+                                    span { "Dependencies are explicit, boundaries are tested, and existing APIs and behavior remain intact." }
+                                }
+                            }
+                            article { class: "migration-step",
+                                div { class: "migration-step-top", span { class: "migration-step-number", "02" } span { class: "migration-step-phase", "PHASE TWO" } }
+                                h4 { "Extract a measured candidate" }
+                                p { "Choose one well-bounded module using real latency, CPU, memory, and coupling data. Move it to Rust with Axum and Tokio behind the existing API contract; route traffic gradually through a gateway." }
+                                div { class: "migration-checkpoint",
+                                    strong { "Keep control" }
+                                    span { "Define data ownership, run contract tests, compare side-effect-free shadow traffic, and retain a fast route back to Java." }
+                                }
+                            }
+                            article { class: "migration-step",
+                                div { class: "migration-step-top", span { class: "migration-step-number", "03" } span { class: "migration-step-phase", "PHASE THREE" } }
+                                h4 { "Prove, then evolve" }
+                                p { "Increase traffic only as reliability and resource metrics hold. Use idempotency, an outbox, or sagas where cross-service workflows need them; retire Java only after behavior and recovery are validated." }
+                                div { class: "migration-checkpoint",
+                                    strong { "Choose the right end state" }
+                                    span { "Keep a Rust modular monolith unless independent scaling or ownership justifies microservices." }
+                                }
+                            }
+                        }
+
+                        div { class: "migration-guardrails",
+                            span { class: "migration-guardrails-label", "GUARDRAILS" }
+                            div { class: "tag-list",
+                                span { "Stable API contracts" }
+                                span { "Logical data ownership" }
+                                span { "Incremental traffic shift" }
+                                span { "Observable rollback" }
+                                span { "No migration without a measured reason" }
+                            }
+                        }
+                    }
                 }
 
                 section { id: "kotlin", class: "content-section language-section",

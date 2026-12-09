@@ -96,6 +96,32 @@ h2 { margin: 0; font-size: clamp(29px, 4.1vw, 43px); line-height: 1.2; letter-sp
 .text-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 17px; color: var(--green); font-size: 11px; }
 .text-link span { font-family: var(--mono); }
 
+.migration-case-study { margin-top: 34px; padding: clamp(22px, 4vw, 38px); border: 1px solid #49344f; border-radius: 13px; background: radial-gradient(ellipse at 100% 0%, rgba(223, 75, 234, .11), transparent 42%), #15121a; }
+.migration-case-header { display: grid; grid-template-columns: minmax(0, 1fr) 185px; align-items: center; gap: 30px; }
+.migration-case-header .section-kicker { margin-bottom: 13px; }
+.migration-case-study h3 { max-width: 650px; margin: 0; font-size: clamp(23px, 3.3vw, 34px); line-height: 1.16; letter-spacing: -.045em; font-weight: 650; }
+.migration-lede { max-width: 690px; margin: 13px 0 0; color: #b9b2c3; font-size: 13px; line-height: 1.8; }
+.migration-result { display: flex; flex-direction: column; padding: 18px; border: 1px solid #49344f; border-radius: 9px; background: rgba(25, 23, 34, .8); }
+.migration-result-number { color: #ed79f1; font-family: var(--mono); font-size: 32px; line-height: 1; font-weight: 500; }
+.migration-result-label { margin-top: 8px; color: #eee8f3; font-size: 12px; font-weight: 700; }
+.migration-result-note { margin-top: 7px; color: #92899b; font-size: 9px; line-height: 1.5; }
+.migration-principle { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: 15px; margin-top: 26px; padding: 16px 18px; border-left: 3px solid var(--green); background: rgba(223, 75, 234, .055); }
+.migration-principle-label, .migration-guardrails-label { color: #df78e6; font-family: var(--mono); font-size: 9px; letter-spacing: .12em; }
+.migration-principle p { margin: 0; color: #e4dce9; font-size: 12px; line-height: 1.7; }
+.migration-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 15px; }
+.migration-step { padding: 19px 18px; border: 1px solid #332d3e; border-radius: 9px; background: rgba(25, 23, 34, .84); }
+.migration-step-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.migration-step-number { color: #e977ed; font-family: var(--mono); font-size: 12px; }
+.migration-step-phase { color: #958c9e; font-family: var(--mono); font-size: 8px; letter-spacing: .12em; }
+.migration-step h4 { margin: 19px 0 8px; color: #f1ecf5; font-size: 15px; line-height: 1.35; letter-spacing: -.02em; }
+.migration-step > p { margin: 0; color: #aaa3b5; font-size: 11px; line-height: 1.75; }
+.migration-checkpoint { display: flex; flex-direction: column; gap: 5px; margin-top: 16px; padding-top: 13px; border-top: 1px solid #332d3e; color: #a69daf; font-size: 10px; line-height: 1.65; }
+.migration-checkpoint strong { color: #d986e0; font-family: var(--mono); font-size: 9px; font-weight: 500; }
+.migration-guardrails { display: flex; align-items: flex-start; gap: 15px; margin-top: 19px; }
+.migration-guardrails-label { flex: 0 0 auto; margin-top: 6px; }
+.migration-guardrails .tag-list { margin-top: 0; }
+.migration-guardrails .tag-list span { font-size: 8px; }
+
 .about-section { padding-bottom: 105px; }
 .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 70px; margin-top: 27px; }
 .about-copy { max-width: 540px; margin: 0; color: #b9b2c3; font-size: 14px; line-height: 1.9; }
@@ -127,6 +153,13 @@ h2 { margin: 0; font-size: clamp(29px, 4.1vw, 43px); line-height: 1.2; letter-sp
     .content-section, .about-section { padding-bottom: 75px; }
     .project-grid, .about-grid { grid-template-columns: 1fr; gap: 12px; }
     .project-card { min-height: 250px; padding: 21px; }
+    .migration-case-header, .migration-steps { grid-template-columns: 1fr; }
+    .migration-case-header { gap: 18px; }
+    .migration-result { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; }
+    .migration-result-number { grid-row: span 2; }
+    .migration-result-label, .migration-result-note { margin-top: 0; }
+    .migration-principle { grid-template-columns: 1fr; gap: 7px; }
+    .migration-guardrails { flex-direction: column; gap: 8px; }
     .about-grid { gap: 22px; }
     .contact-section { padding: 30px 23px 32px; }
     .contact-terminal-mark { top: 20px; right: 20px; }
